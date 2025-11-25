@@ -73,5 +73,3 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 MIT
 
 ---
-
-Fait avec ❤️ pour la culture chinoise
