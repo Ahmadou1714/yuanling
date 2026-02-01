@@ -6,12 +6,12 @@ import {
   ShareAltOutlined,
   WechatOutlined,
   WeiboOutlined,
-} from "@ant-design/icons-vue";
-import { computed, ref } from "vue";
-import { useRoute } from "vue-router";
-import ChineseAvatar from "../components/common/ChineseAvatar.vue";
-import ChinesePlaceholder from "../components/common/ChinesePlaceholder.vue";
-import { useGameStore } from "../stores/gameStore";
+} from '@ant-design/icons-vue';
+import { computed, ref } from 'vue';
+import { useRoute } from 'vue-router';
+import ChineseAvatar from '../components/common/ChineseAvatar.vue';
+import ChinesePlaceholder from '../components/common/ChinesePlaceholder.vue';
+import { useGameStore } from '../stores/gameStore';
 
 const route = useRoute();
 const gameStore = useGameStore();
@@ -29,7 +29,7 @@ interface Comment {
 }
 
 interface UserBadge {
-  type: "mentor" | "expert" | "newbie";
+  type: 'mentor' | 'expert' | 'newbie';
   label: string;
   color: string;
 }
@@ -44,18 +44,18 @@ interface CulturalTreasure {
   name: string;
   description: string;
   region: string;
-  rarity: "common" | "rare" | "legendary";
+  rarity: 'common' | 'rare' | 'legendary';
   imageUrl: string;
   isCollected: boolean;
-  category: "artifact" | "tradition" | "landmark" | "recipe";
+  category: 'artifact' | 'tradition' | 'landmark' | 'recipe';
 }
 
 interface MiniGame {
   id: number;
-  type: "memory" | "puzzle" | "calligraphy" | "riddle";
+  type: 'memory' | 'puzzle' | 'calligraphy' | 'riddle';
   title: string;
   description: string;
-  difficulty: "easy" | "medium" | "hard";
+  difficulty: 'easy' | 'medium' | 'hard';
   reward: {
     points: number;
     treasure?: CulturalTreasure;
@@ -72,7 +72,7 @@ interface Post {
   likes: number;
   comments: number;
   isLiked: boolean;
-  type: "food" | "culture" | "challenge";
+  type: 'food' | 'culture' | 'challenge';
   region: string;
   reactions: Record<string, number>;
   views: number;
@@ -88,49 +88,53 @@ interface Post {
 // Données temporaires pour la démo
 const post = ref<Post>({
   id: Number(route.params.id),
-  title: "探索传统美食的奥秘",
-  content: "今天我们来聊聊...",
-  author: "美食达人",
-  date: "2024-03-20",
+  title: '探索传统美食的奥秘',
+  content: '今天我们来聊聊...',
+  author: '美食达人',
+  date: '2024-03-20',
   likes: 156,
   comments: 89,
   isLiked: false,
-  type: "food",
-  region: "四川",
+  type: 'food',
+  region: '四川',
   reactions: {
-    "👍": 156,
-    "🌶️": 89,
-    "😋": 67,
-    "💝": 45,
+    '👍': 156,
+    '🌶️': 89,
+    '😋': 67,
+    '💝': 45,
   },
   views: 1289,
-  tags: ["川菜", "火锅", "美食技巧", "传统文化"],
+  tags: ['川菜', '火锅', '美食技巧', '传统文化'],
   images: [
     {
-      url: "/images/hotpot1.jpg",
-      caption: "传统四川火锅底料制作过程",
+      url: '/images/hotpot1.jpg',
+      caption: '传统四川火锅底料制作过程',
     },
     {
-      url: "/images/hotpot2.jpg",
-      caption: "火锅锅底熬制中",
+      url: '/images/hotpot2.jpg',
+      caption: '火锅锅底熬制中',
     },
     {
-      url: "/images/spices.jpg",
-      caption: "精选花椒和干辣椒",
+      url: '/images/spices.jpg',
+      caption: '精选花椒和干辣椒',
     },
     {
-      url: "/images/final-dish.jpg",
-      caption: "成品展示：香气四溢的火锅",
+      url: '/images/final-dish.jpg',
+      caption: '成品展示：香气四溢的火锅',
     },
   ],
   userBadges: [
     {
-      type: "expert",
-      label: "美食专家",
-      color: "text-yellow-500",
+      type: 'expert',
+      label: '美食专家',
+      color: 'text-yellow-500',
     },
   ],
-  expertTips: ["选择花椒时要注意颜色和香气", "炒制时火候的控制很关键", "可以根据个人口味调整辣度"],
+  expertTips: [
+    '选择花椒时要注意颜色和香气',
+    '炒制时火候的控制很关键',
+    '可以根据个人口味调整辣度',
+  ],
   isExpert: true,
   treasures: [],
   relatedGames: [],
@@ -139,17 +143,17 @@ const post = ref<Post>({
 const comments = ref<Comment[]>([
   {
     id: 1,
-    content: "感谢分享！我一直在寻找正宗的配方",
-    author: "美食爱好者",
-    date: "2024-03-15",
+    content: '感谢分享！我一直在寻找正宗的配方',
+    author: '美食爱好者',
+    date: '2024-03-15',
     likes: 23,
     isLiked: false,
     replies: [
       {
         id: 2,
-        content: "确实是非常详细的配方说明",
-        author: "老饕",
-        date: "2024-03-15",
+        content: '确实是非常详细的配方说明',
+        author: '老饕',
+        date: '2024-03-15',
         likes: 8,
         isLiked: false,
       },
@@ -167,39 +171,40 @@ const similarPosts = ref<
     author: string;
     likes: number;
     comments: number;
-    type: "food" | "culture" | "challenge";
+    type: 'food' | 'culture' | 'challenge';
   }>
 >([
   {
     id: 101,
-    title: "重庆火锅和四川火锅的区别",
-    author: "火锅研究员",
+    title: '重庆火锅和四川火锅的区别',
+    author: '火锅研究员',
     likes: 189,
     comments: 45,
-    type: "food",
+    type: 'food',
   },
   {
     id: 102,
-    title: "火锅底料的进化史",
-    author: "美食历史家",
+    title: '火锅底料的进化史',
+    author: '美食历史家',
     likes: 167,
     comments: 34,
-    type: "culture",
+    type: 'culture',
   },
 ]);
 
 const showShareModal = ref(false);
 const replyTo = ref<{ id: number; author: string } | null>(null);
-const newComment = ref("");
+const newComment = ref('');
 const showEmojiPicker = ref(false);
 
-const availableReactions = ["👍", "🌶️", "😋", "💝", "👏", "🎉"];
+const availableReactions = ['👍', '🌶️', '😋', '💝', '👏', '🎉'];
 
 const reactionHistory = ref<string[]>([]);
 const showReactionAnimation = ref(false);
-const lastReaction = ref("");
-const shareUrl = computed(() => `https://yuanling.com/forum/post/${post.value.id}`);
-const qrCodeVisible = ref(false);
+const lastReaction = ref('');
+const shareUrl = computed(
+  () => `https://yuanling.com/forum/post/${post.value.id}`,
+);
 
 const showImageModal = ref(false);
 const selectedImage = ref<PostImage | null>(null);
@@ -209,7 +214,7 @@ const showExpertTips = ref(false);
 function collectTreasure(treasure: CulturalTreasure) {
   if (!treasure.isCollected) {
     treasure.isCollected = true;
-    gameStore.addPoints(10, "forum");
+    gameStore.addPoints(10, 'forum');
     // Ajouter une animation ou notification de succès
   }
 }
@@ -219,10 +224,10 @@ function startGame(game: MiniGame) {
   if (!game.isCompleted) {
     // Simuler le lancement du jeu
     const gameTypes = {
-      memory: "记忆配对游戏",
-      puzzle: "拼图游戏",
-      calligraphy: "书法练习",
-      riddle: "文化谜题",
+      memory: '记忆配对游戏',
+      puzzle: '拼图游戏',
+      calligraphy: '书法练习',
+      riddle: '文化谜题',
     };
 
     alert(`即将开始${gameTypes[game.type]}: ${game.title}`);
@@ -234,33 +239,33 @@ function startGame(game: MiniGame) {
 post.value.treasures = [
   {
     id: 1,
-    name: "传统火锅底料",
-    description: "源自四川的秘传配方",
-    region: "四川",
-    rarity: "rare",
-    imageUrl: "/images/hotpot-base.jpg",
+    name: '传统火锅底料',
+    description: '源自四川的秘传配方',
+    region: '四川',
+    rarity: 'rare',
+    imageUrl: '/images/hotpot-base.jpg',
     isCollected: false,
-    category: "recipe",
+    category: 'recipe',
   },
   {
     id: 2,
-    name: "青花瓷器",
-    description: "景德镇特色工艺",
-    region: "江西",
-    rarity: "legendary",
-    imageUrl: "/images/porcelain.jpg",
+    name: '青花瓷器',
+    description: '景德镇特色工艺',
+    region: '江西',
+    rarity: 'legendary',
+    imageUrl: '/images/porcelain.jpg',
     isCollected: false,
-    category: "artifact",
+    category: 'artifact',
   },
 ];
 
 post.value.relatedGames = [
   {
     id: 1,
-    type: "memory",
-    title: "中国调味品配对",
-    description: "考验你对各种中国调味品的记忆力",
-    difficulty: "medium",
+    type: 'memory',
+    title: '中国调味品配对',
+    description: '考验你对各种中国调味品的记忆力',
+    difficulty: 'medium',
     reward: {
       points: 50,
       treasure: post.value.treasures[0],
@@ -269,10 +274,10 @@ post.value.relatedGames = [
   },
   {
     id: 2,
-    type: "puzzle",
-    title: "传统器皿拼图",
-    description: "还原古代烹饪器具的形状",
-    difficulty: "easy",
+    type: 'puzzle',
+    title: '传统器皿拼图',
+    description: '还原古代烹饪器具的形状',
+    difficulty: 'easy',
     reward: {
       points: 30,
     },
@@ -287,7 +292,7 @@ function openImageModal(image: PostImage) {
 
 function requestMentoring() {
   // Simuler une demande de mentorat
-  gameStore.addPoints(20, "forum");
+  gameStore.addPoints(20, 'forum');
   // Logique à implémenter pour la mise en relation
 }
 
@@ -301,7 +306,7 @@ function addReaction(emoji: string) {
     reactionHistory.value.push(emoji);
     lastReaction.value = emoji;
     showReactionAnimation.value = true;
-    gameStore.addPoints(2, "forum");
+    gameStore.addPoints(2, 'forum');
 
     if (reactionHistory.value.length > 5) {
       reactionHistory.value.shift();
@@ -317,7 +322,7 @@ function toggleLike() {
   post.value.isLiked = !post.value.isLiked;
   post.value.likes += post.value.isLiked ? 1 : -1;
   if (post.value.isLiked) {
-    gameStore.addPoints(5, "forum");
+    gameStore.addPoints(5, 'forum');
   }
 }
 
@@ -327,8 +332,8 @@ function submitComment() {
   const comment: Comment = {
     id: Date.now(),
     content: newComment.value,
-    author: "当前用户",
-    date: new Date().toISOString().split("T")[0],
+    author: '当前用户',
+    date: new Date().toISOString().split('T')[0],
     likes: 0,
     isLiked: false,
   };
@@ -359,34 +364,34 @@ function submitComment() {
     comments.value.unshift(comment);
   }
 
-  newComment.value = "";
+  newComment.value = '';
   replyTo.value = null;
-  gameStore.addPoints(10, "forum");
+  gameStore.addPoints(10, 'forum');
 }
 
-function sharePost(platform: "wechat" | "weibo") {
+function sharePost(platform: 'wechat' | 'weibo') {
   // Simulation du partage
   console.log(`Partage sur ${platform}`);
   showShareModal.value = false;
-  gameStore.addPoints(15, "forum");
+  gameStore.addPoints(15, 'forum');
 }
 
 async function copyShareLink() {
   try {
     await navigator.clipboard.writeText(shareUrl.value);
     // Ajouter une notification de succès ici si nécessaire
-    gameStore.addPoints(5, "forum");
+    gameStore.addPoints(5, 'forum');
   } catch (err) {
-    console.error("Erreur lors de la copie:", err);
+    console.error('Erreur lors de la copie:', err);
   }
 }
 
 const formattedDate = computed(() => {
   const date = new Date(post.value.date);
-  return new Intl.DateTimeFormat("zh-CN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  return new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   }).format(date);
 });
 </script>
@@ -394,17 +399,23 @@ const formattedDate = computed(() => {
 <template>
   <div class="max-w-4xl mx-auto px-4 py-8">
     <!-- Article principal -->
-    <article class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+    <article
+      class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden"
+    >
       <!-- En-tête -->
       <header class="p-6 border-b border-gray-200 dark:border-gray-700">
-        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+        <h1
+          class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4"
+        >
           {{ post.title }}
         </h1>
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-4">
             <ChineseAvatar :seed="post.author" size="md" />
             <div>
-              <p class="font-medium text-gray-900 dark:text-white">{{ post.author }}</p>
+              <p class="font-medium text-gray-900 dark:text-white">
+                {{ post.author }}
+              </p>
               <p class="text-sm text-gray-500">{{ formattedDate }}</p>
             </div>
           </div>
@@ -418,7 +429,11 @@ const formattedDate = computed(() => {
 
       <!-- Contenu -->
       <div class="p-6">
-        <div class="prose dark:prose-invert max-w-none mb-6 whitespace-pre-wrap">{{ post.content }}</div>
+        <div
+          class="prose dark:prose-invert max-w-none mb-6 whitespace-pre-wrap"
+        >
+          {{ post.content }}
+        </div>
 
         <!-- Tags -->
         <div class="flex flex-wrap gap-2 mb-6">
@@ -439,11 +454,17 @@ const formattedDate = computed(() => {
             class="relative group cursor-pointer rounded-lg overflow-hidden"
             @click="openImageModal(image)"
           >
-            <img :src="image.url" :alt="image.caption" class="w-full h-48 object-cover" />
+            <img
+              :src="image.url"
+              :alt="image.caption"
+              class="w-full h-48 object-cover"
+            />
             <div
               class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
             >
-              <p class="text-white text-sm text-center px-4">{{ image.caption }}</p>
+              <p class="text-white text-sm text-center px-4">
+                {{ image.caption }}
+              </p>
             </div>
           </div>
         </div>
@@ -475,7 +496,7 @@ const formattedDate = computed(() => {
             class="flex items-center gap-2 text-primary-600 hover:text-primary-700"
             @click="showExpertTips = !showExpertTips"
           >
-            <span class="text-lg">{{ showExpertTips ? "↓" : "→" }}</span>
+            <span class="text-lg">{{ showExpertTips ? '↓' : '→' }}</span>
             <span>达人小贴士</span>
           </button>
 
@@ -492,7 +513,9 @@ const formattedDate = computed(() => {
         </div>
 
         <!-- Actions -->
-        <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+        <div
+          class="flex flex-wrap items-center gap-4 pt-4 border-t border-gray-200 dark:border-gray-700"
+        >
           <button
             class="flex items-center gap-2 px-4 py-2 rounded-full transition-colors"
             :class="[
@@ -559,11 +582,17 @@ const formattedDate = computed(() => {
             v-for="(count, emoji) in post.reactions"
             :key="emoji"
             class="flex items-center gap-1 px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-            :class="{ 'ring-2 ring-primary-500': reactionHistory.includes(emoji) }"
+            :class="{
+              'ring-2 ring-primary-500': reactionHistory.includes(emoji),
+            }"
             @click="addReaction(emoji)"
           >
-            <span class="transform hover:scale-125 transition-transform">{{ emoji }}</span>
-            <span class="text-sm text-gray-600 dark:text-gray-300">{{ count }}</span>
+            <span class="transform hover:scale-125 transition-transform">{{
+              emoji
+            }}</span>
+            <span class="text-sm text-gray-600 dark:text-gray-300">{{
+              count
+            }}</span>
           </div>
         </div>
       </div>
@@ -571,7 +600,9 @@ const formattedDate = computed(() => {
 
     <!-- Trésors culturels -->
     <div class="mt-8">
-      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">相关文化珍宝</h2>
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        相关文化珍宝
+      </h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div
           v-for="treasure in post.treasures"
@@ -579,19 +610,32 @@ const formattedDate = computed(() => {
           class="bg-white dark:bg-gray-800 rounded-xl p-4 hover:shadow-lg transition-all transform hover:-translate-y-1 cursor-pointer"
         >
           <div class="relative">
-            <img :src="treasure.imageUrl" :alt="treasure.name" class="w-full h-32 object-cover rounded-lg mb-3" />
+            <img
+              :src="treasure.imageUrl"
+              :alt="treasure.name"
+              class="w-full h-32 object-cover rounded-lg mb-3"
+            />
             <span
               class="absolute top-2 right-2 px-2 py-1 text-xs rounded-full"
               :class="{
                 'bg-green-100 text-green-800': treasure.rarity === 'common',
                 'bg-blue-100 text-blue-800': treasure.rarity === 'rare',
-                'bg-purple-100 text-purple-800': treasure.rarity === 'legendary',
+                'bg-purple-100 text-purple-800':
+                  treasure.rarity === 'legendary',
               }"
             >
-              {{ treasure.rarity === "common" ? "普通" : treasure.rarity === "rare" ? "稀有" : "传说" }}
+              {{
+                treasure.rarity === 'common'
+                  ? '普通'
+                  : treasure.rarity === 'rare'
+                    ? '稀有'
+                    : '传说'
+              }}
             </span>
           </div>
-          <h3 class="font-medium text-gray-900 dark:text-white mb-1">{{ treasure.name }}</h3>
+          <h3 class="font-medium text-gray-900 dark:text-white mb-1">
+            {{ treasure.name }}
+          </h3>
           <p class="text-sm text-gray-500 mb-2">{{ treasure.region }}</p>
           <button
             class="w-full px-3 py-1.5 rounded-lg text-sm"
@@ -602,7 +646,7 @@ const formattedDate = computed(() => {
             ]"
             @click="collectTreasure(treasure)"
           >
-            {{ treasure.isCollected ? "已收藏" : "收藏" }}
+            {{ treasure.isCollected ? '已收藏' : '收藏' }}
           </button>
         </div>
       </div>
@@ -610,7 +654,9 @@ const formattedDate = computed(() => {
 
     <!-- Mini-jeux culturels -->
     <div class="mt-8">
-      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">趣味小游戏</h2>
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        趣味小游戏
+      </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div
           v-for="game in post.relatedGames"
@@ -623,25 +669,37 @@ const formattedDate = computed(() => {
             >
               <span class="text-2xl">
                 {{
-                  game.type === "memory"
-                    ? "🎴"
-                    : game.type === "puzzle"
-                    ? "🧩"
-                    : game.type === "calligraphy"
-                    ? "✒️"
-                    : "❓"
+                  game.type === 'memory'
+                    ? '🎴'
+                    : game.type === 'puzzle'
+                      ? '🧩'
+                      : game.type === 'calligraphy'
+                        ? '✒️'
+                        : '❓'
                 }}
               </span>
             </div>
             <div class="flex-1">
-              <h3 class="font-medium text-gray-900 dark:text-white mb-1">{{ game.title }}</h3>
+              <h3 class="font-medium text-gray-900 dark:text-white mb-1">
+                {{ game.title }}
+              </h3>
               <p class="text-sm text-gray-500 mb-2">{{ game.description }}</p>
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs px-2 py-1 rounded-full bg-gray-100 dark:bg-gray-700">
-                    {{ game.difficulty === "easy" ? "简单" : game.difficulty === "medium" ? "中等" : "困难" }}
+                  <span
+                    class="text-xs px-2 py-1 rounded-full bg-gray-100 dark:bg-gray-700"
+                  >
+                    {{
+                      game.difficulty === 'easy'
+                        ? '简单'
+                        : game.difficulty === 'medium'
+                          ? '中等'
+                          : '困难'
+                    }}
                   </span>
-                  <span class="text-xs text-primary-600">+{{ game.reward.points }}积分</span>
+                  <span class="text-xs text-primary-600"
+                    >+{{ game.reward.points }}积分</span
+                  >
                 </div>
                 <button
                   class="px-3 py-1.5 rounded-lg text-sm"
@@ -652,7 +710,7 @@ const formattedDate = computed(() => {
                   ]"
                   @click="startGame(game)"
                 >
-                  {{ game.isCompleted ? "已完成" : "开始游戏" }}
+                  {{ game.isCompleted ? '已完成' : '开始游戏' }}
                 </button>
               </div>
             </div>
@@ -663,20 +721,26 @@ const formattedDate = computed(() => {
 
     <!-- Articles similaires -->
     <div class="mt-8">
-      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">相关推荐</h2>
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        相关推荐
+      </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <article
           v-for="post in similarPosts"
           :key="post.id"
           class="bg-white dark:bg-gray-800 rounded-xl p-4 hover:shadow-lg transition-shadow cursor-pointer"
-          @click="$router.push({ name: 'post-detail', params: { id: post.id } })"
+          @click="
+            $router.push({ name: 'post-detail', params: { id: post.id } })
+          "
         >
           <div class="flex gap-4">
             <div class="w-20 h-20 flex-shrink-0">
               <ChinesePlaceholder :type="post.type" size="xs" />
             </div>
             <div>
-              <h3 class="font-medium text-gray-900 dark:text-white mb-2">{{ post.title }}</h3>
+              <h3 class="font-medium text-gray-900 dark:text-white mb-2">
+                {{ post.title }}
+              </h3>
               <div class="flex items-center gap-4 text-sm text-gray-500">
                 <span>{{ post.author }}</span>
                 <span>{{ post.likes }} 赞</span>
@@ -690,14 +754,16 @@ const formattedDate = computed(() => {
 
     <!-- Section commentaires -->
     <div class="mt-8">
-      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">评论 ({{ comments.length }})</h2>
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">
+        评论 ({{ comments.length }})
+      </h2>
 
       <!-- Formulaire de commentaire -->
       <div class="bg-white dark:bg-gray-800 rounded-xl p-4 mb-6">
         <div class="flex items-center gap-2 mb-2">
           <ChineseAvatar seed="current_user" size="sm" />
           <span class="text-sm text-gray-600 dark:text-gray-400">
-            {{ replyTo ? `回复 @${replyTo.author}` : "发表评论" }}
+            {{ replyTo ? `回复 @${replyTo.author}` : '发表评论' }}
           </span>
         </div>
         <textarea
@@ -727,16 +793,24 @@ const formattedDate = computed(() => {
 
       <!-- Liste des commentaires -->
       <div class="space-y-4">
-        <div v-for="comment in comments" :key="comment.id" class="bg-white dark:bg-gray-800 rounded-xl p-4">
+        <div
+          v-for="comment in comments"
+          :key="comment.id"
+          class="bg-white dark:bg-gray-800 rounded-xl p-4"
+        >
           <div class="flex items-start gap-4">
             <ChineseAvatar :seed="comment.author" size="sm" />
             <div class="flex-1">
               <div class="flex items-center justify-between">
-                <span class="font-medium text-gray-900 dark:text-white">{{ comment.author }}</span>
+                <span class="font-medium text-gray-900 dark:text-white">{{
+                  comment.author
+                }}</span>
                 <span class="text-sm text-gray-500">{{ comment.date }}</span>
               </div>
               <p class="mt-2 text-gray-600 dark:text-gray-300">
-                <span v-if="comment.mentionedUser" class="text-primary-600">@{{ comment.mentionedUser }} </span>
+                <span v-if="comment.mentionedUser" class="text-primary-600"
+                  >@{{ comment.mentionedUser }}
+                </span>
                 {{ comment.content }}
               </p>
               <div class="flex items-center gap-4 mt-2">
@@ -756,7 +830,9 @@ const formattedDate = computed(() => {
                     comment.likes += comment.isLiked ? 1 : -1;
                   "
                 >
-                  <component :is="comment.isLiked ? HeartFilled : HeartOutlined" />
+                  <component
+                    :is="comment.isLiked ? HeartFilled : HeartOutlined"
+                  />
                   <span>{{ comment.likes }}</span>
                 </button>
               </div>
@@ -766,15 +842,25 @@ const formattedDate = computed(() => {
                 v-if="comment.replies?.length"
                 class="mt-4 space-y-4 pl-4 border-l-2 border-gray-200 dark:border-gray-700"
               >
-                <div v-for="reply in comment.replies" :key="reply.id" class="flex items-start gap-4">
+                <div
+                  v-for="reply in comment.replies"
+                  :key="reply.id"
+                  class="flex items-start gap-4"
+                >
                   <ChineseAvatar :seed="reply.author" size="sm" />
                   <div class="flex-1">
                     <div class="flex items-center justify-between">
-                      <span class="font-medium text-gray-900 dark:text-white">{{ reply.author }}</span>
-                      <span class="text-sm text-gray-500">{{ reply.date }}</span>
+                      <span class="font-medium text-gray-900 dark:text-white">{{
+                        reply.author
+                      }}</span>
+                      <span class="text-sm text-gray-500">{{
+                        reply.date
+                      }}</span>
                     </div>
                     <p class="mt-2 text-gray-600 dark:text-gray-300">
-                      <span v-if="reply.mentionedUser" class="text-primary-600">@{{ reply.mentionedUser }} </span>
+                      <span v-if="reply.mentionedUser" class="text-primary-600"
+                        >@{{ reply.mentionedUser }}
+                      </span>
                       {{ reply.content }}
                     </p>
                     <div class="flex items-center gap-4 mt-2">
@@ -794,7 +880,9 @@ const formattedDate = computed(() => {
                           reply.likes += reply.isLiked ? 1 : -1;
                         "
                       >
-                        <component :is="reply.isLiked ? HeartFilled : HeartOutlined" />
+                        <component
+                          :is="reply.isLiked ? HeartFilled : HeartOutlined"
+                        />
                         <span>{{ reply.likes }}</span>
                       </button>
                     </div>
@@ -815,8 +903,13 @@ const formattedDate = computed(() => {
     >
       <div class="bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-md">
         <div class="flex justify-between items-center mb-4">
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white">分享到</h3>
-          <button class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full" @click="showShareModal = false">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+            分享到
+          </h3>
+          <button
+            class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"
+            @click="showShareModal = false"
+          >
             ✕
           </button>
         </div>
@@ -842,7 +935,9 @@ const formattedDate = computed(() => {
         </div>
 
         <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
-          <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+          <div
+            class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg"
+          >
             <input
               type="text"
               :value="shareUrl"

@@ -1,29 +1,24 @@
 <script setup lang="ts">
-import type { SeasonalTheme, ThemeMode } from "@/stores/themeStore";
-import { useThemeStore } from "@/stores/themeStore";
+import type { ThemeMode } from '@/stores/themeStore';
+import { useThemeStore } from '@/stores/themeStore';
 
 const themeStore = useThemeStore();
 
 const themeOptions: { value: ThemeMode; label: string; icon: string }[] = [
-  { value: "light", label: "明亮模式", icon: "🌞" },
-  { value: "dark", label: "暗黑模式", icon: "🌙" },
-  { value: "system", label: "系统设置", icon: "💻" },
-];
-
-const seasonalOptions: { value: SeasonalTheme; label: string; icon: string }[] = [
-  { value: "default", label: "默认主题", icon: "🎨" },
-  { value: "spring", label: "春季主题", icon: "🌸" },
-  { value: "summer", label: "夏季主题", icon: "☀️" },
-  { value: "autumn", label: "秋季主题", icon: "🍁" },
-  { value: "winter", label: "冬季主题", icon: "❄️" },
-  { value: "newYear", label: "新年主题", icon: "🧧" },
+  { value: 'light', label: '明亮模式', icon: '🌞' },
+  { value: 'dark', label: '暗黑模式', icon: '🌙' },
+  { value: 'system', label: '系统设置', icon: '💻' },
 ];
 </script>
 
 <template>
-  <div class="theme-selector p-4 rounded-lg bg-white dark:bg-gray-800 shadow-lg w-64">
+  <div
+    class="theme-selector p-4 rounded-lg bg-white dark:bg-gray-800 shadow-lg w-64"
+  >
     <div class="mb-6">
-      <h3 class="text-lg font-semibold mb-3 text-gray-900 dark:text-white">主题设置</h3>
+      <h3 class="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
+        主题设置
+      </h3>
 
       <!-- Mode sombre/clair -->
       <div class="space-y-2">
@@ -31,7 +26,9 @@ const seasonalOptions: { value: SeasonalTheme; label: string; icon: string }[] =
           v-for="option in themeOptions"
           :key="option.value"
           class="theme-option w-full text-left"
-          :class="{ 'theme-option-active': themeStore.currentMode === option.value }"
+          :class="{
+            'theme-option-active': themeStore.currentMode === option.value,
+          }"
           @click="themeStore.setThemeMode(option.value)"
         >
           <span class="text-xl">{{ option.icon }}</span>
